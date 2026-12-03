@@ -1,0 +1,35 @@
+# Dependabot: cotygodniowe PR-y z aktualizacjami zależności.
+# Drobne (minor/patch) aktualizacje są zgrupowane w jeden PR na ekosystem, major idą osobno.
+# Poprawki bezpieczeństwa przychodzą od razu, niezależnie od harmonogramu.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      composer-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - minor
+          - patch
